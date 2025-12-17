@@ -23,10 +23,8 @@ How to run:
 2) Install requirements:
    pip install -r requirements.txt
 
-3) (Optional but recommended) Set OpenAI key for ChatOpenAI:
-   export OPENAI_API_KEY="sk-..."
-   # Windows PowerShell:
-   $env:OPENAI_API_KEY="sk-..."
+3)Add a folder named generated
+  agentic-loan-prototype\backend\generated
 
 4) Start backend:
    cd backend
@@ -45,3 +43,4 @@ How to run:
 Notes:
 - If you set OPENAI_API_KEY, the Master Agent will use ChatOpenAI to orchestrate Tools and produce higher-quality conversational responses.
 - The code is structured so you can replace the LangChain Tools with CrewAI/LangGraph agent calls later.
+

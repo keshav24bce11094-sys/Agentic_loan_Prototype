@@ -1,0 +1,550 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Personal Loan Agentic Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1224;
+      --panel: rgba(255,255,255,0.04);
+      --card: #0f182f;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #7c3aed;
+      --accent-2: #38bdf8;
+      --success: #22c55e;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(124,58,237,0.18), transparent 35%),
+        radial-gradient(circle at 80% 0%, rgba(56,189,248,0.18), transparent 32%),
+        radial-gradient(circle at 50% 80%, rgba(34,197,94,0.12), transparent 35%),
+        linear-gradient(135deg, #0b1224 0%, #0b1224 60%, #0a1020 100%);
+      margin: 0;
+      padding: 48px 20px 64px;
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 30% 30%, rgba(124,58,237,0.12), transparent 28%),
+                  radial-gradient(circle at 80% 10%, rgba(56,189,248,0.12), transparent 28%);
+      filter: blur(8px);
+      opacity: 0.9;
+    }
+    .app-shell {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, rgba(15,23,42,0.9), rgba(15,23,42,0.75));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .app-header {
+      background: linear-gradient(120deg, rgba(124,58,237,0.32), rgba(56,189,248,0.2));
+      color: white;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .app-header h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .app-header span {
+      font-size: 13px;
+      color: #e0e7ff;
+    }
+    #main-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      padding: 18px 20px 20px;
+    }
+    #chat-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    #chat-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #messages {
+      background: #0c152d;
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 220px;
+      height: clamp(220px, 45vh, 420px);
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+      position: relative;
+    }
+    #messages.empty {
+      justify-content: center;
+      align-items: center;
+    }
+    #empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .bubble {
+      padding: 12px 14px;
+      margin: 0;
+      border-radius: 12px;
+      max-width: 82%;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-line;
+      color: #e5e7eb;
+      border: 1px solid transparent;
+    }
+    .bot {
+      background: rgba(124,58,237,0.14);
+      border-color: rgba(124,58,237,0.25);
+      align-self: flex-start;
+      box-shadow: 0 4px 16px rgba(124,58,237,0.15);
+    }
+    .user {
+      background: rgba(56,189,248,0.16);
+      border-color: rgba(56,189,248,0.25);
+      align-self: flex-end;
+      margin-left: auto;
+      text-align: right;
+      box-shadow: 0 4px 16px rgba(56,189,248,0.15);
+    }
+    #inputRow {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(56,189,248,0.12));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    input {
+      flex: 1;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 14px;
+      background: rgba(12,21,45,0.9);
+      color: var(--text);
+      transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.25);
+    }
+    input:focus {
+      outline: none;
+      border-color: rgba(56,189,248,0.7);
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.25), 0 10px 28px rgba(124,58,237,0.25);
+      background: rgba(14,24,52,0.95);
+    }
+    button {
+      padding: 12px 16px;
+      border: none;
+      background: linear-gradient(135deg, #7c3aed, #38bdf8);
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 12px 28px rgba(124,58,237,0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      min-width: 110px;
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(124,58,237,0.35);
+      filter: brightness(1.05);
+    }
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 24px rgba(124,58,237,0.3);
+    }
+    a.sanction-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: white;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 26px rgba(22,163,74,0.35);
+    }
+    a.sanction-btn:hover { filter: brightness(1.05); }
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-section {
+      padding: 12px 24px 18px;
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .upload-row {
+      margin-top: 4px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input[type=file] {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Register panel */
+    #right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #register-panel {
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+    #register-panel h3 {
+      margin: 0 0 4px 0;
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+    .reg-row {
+      display: flex;
+      gap: 8px;
+    }
+    .reg-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+    }
+    .reg-row input:focus {
+      outline: none;
+      border-color: rgba(56,189,248,0.5);
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.18);
+      background: rgba(255,255,255,0.08);
+    }
+    #register-panel button {
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    #reg-hint {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .chip:hover {
+      border-color: rgba(56,189,248,0.35);
+      background: rgba(56,189,248,0.08);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 960px) {
+      #main-layout {
+        grid-template-columns: 1fr;
+      }
+      #messages { height: 380px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="app-shell">
+    <div class="app-header">
+      <div>
+        <h1>Personal Loan Sales Assistant</h1>
+        <span>Agentic AI demo – Master + Worker Agents (Sales, KYC, Underwriting, Sanction)</span>
+      </div>
+    </div>
+
+    <div id="main-layout">
+      <!-- Left: Chat -->
+      <div id="chat-panel">
+        <div id="chat-title">
+          <span>Chat with your AI loan specialist</span>
+        </div>
+        <div id="messages" class="empty">
+          <div id="empty-state">
+            <div>Share your need (amount, tenure, salary) to get started.</div>
+            <div style="font-size:12px;">We will route it through Sales → KYC → Underwriting → Sanction.</div>
+          </div>
+        </div>
+        <div id="inputRow">
+          <input id="email" placeholder="Your email (rohit@example.com)"/>
+          <input id="message" placeholder="Type e.g. I need ₹100000 for 24 months" />
+          <button id="send">Send</button>
+        </div>
+        <div class="chips">
+          <div class="chip" data-fill="I need ₹100000 for 24 months. My monthly salary is ₹75,000.">₹100000 for 24 months</div>
+          <div class="chip" data-fill="I work at Infosys with ₹90,000 salary. Looking for ₹5L over 36 months.">Include employer + salary</div>
+        </div>
+      </div>
+
+      <!-- Right: Register / Update panel -->
+      <div id="right-panel">
+        <div id="register-panel">
+          <h3>Register / Update Customer</h3>
+          <div class="reg-row">
+            <input id="reg-name" placeholder="Name" />
+          </div>
+          <div class="reg-row">
+            <input id="reg-email" placeholder="Email" />
+          </div>
+          <div class="reg-row">
+            <input id="reg-phone" placeholder="Phone" />
+            <input id="reg-city" placeholder="City" />
+          </div>
+          <div class="reg-row">
+            <input id="reg-salary" placeholder="Salary (₹ per month)" />
+            <input id="reg-score" placeholder="Credit score (optional)" />
+          </div>
+          <div class="reg-row">
+            <input type="file" id="reg-salaryfile" />
+          </div>
+          <button id="register-btn">Register / Update</button>
+          <div id="reg-hint">
+            Use this panel to onboard new customers or modify an existing profile (salary, score).
+            The system internally computes a pre-approved limit based on salary.
+            You may optionally attach a salary slip for documentation.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+const messages = document.getElementById('messages');
+const sendBtn = document.getElementById('send');
+const registerBtn = document.getElementById('register-btn');
+const emptyState = document.getElementById('empty-state');
+const SESSION_ID = 'demo1';
+
+function refreshEmptyState() {
+  if (!messages) return;
+  const hasMessages = messages.querySelectorAll('.bubble').length > 0;
+  if (emptyState) {
+    emptyState.style.display = hasMessages ? 'none' : 'flex';
+  }
+  messages.classList.toggle('empty', !hasMessages);
+}
+
+function addMessage(text, cls='bot') {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'bubble ' + cls;
+  wrapper.textContent = text;
+  messages.appendChild(wrapper);
+  messages.scrollTop = messages.scrollHeight;
+  refreshEmptyState();
+}
+
+function addSanctionButton(url) {
+  const link = document.createElement('a');
+  link.href = 'http://127.0.0.1:8000' + url;
+  link.textContent = 'Download Sanction Letter';
+  link.className = 'sanction-btn';
+  const wrapper = document.createElement('div');
+  wrapper.className = 'bubble bot';
+  wrapper.style.background = 'transparent';
+  wrapper.style.border = 'none';
+  wrapper.appendChild(link);
+  messages.appendChild(wrapper);
+  messages.scrollTop = messages.scrollHeight;
+  refreshEmptyState();
+}
+
+sendBtn.onclick = async () => {
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  if (!message) return;
+
+  addMessage('You: ' + message, 'user');
+  addMessage('Processing your request...', 'bot');
+
+  try {
+    const resp = await fetch('http://127.0.0.1:8000/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ session_id: SESSION_ID, email, message })
+    });
+    const data = await resp.json();
+
+    // remove last "Processing" bubble
+    const bubbles = document.getElementsByClassName('bubble');
+    if (bubbles.length) bubbles[bubbles.length - 1].remove();
+
+    addMessage(data.reply, 'bot');
+
+    if (data.sanction_url) {
+      addSanctionButton(data.sanction_url);
+    }
+  } catch (e) {
+    const bubbles = document.getElementsByClassName('bubble');
+    if (bubbles.length) bubbles[bubbles.length - 1].remove();
+    addMessage('Error contacting backend: ' + e.toString(), 'bot');
+  }
+
+  document.getElementById('message').value = '';
+};
+
+// Quick-fill chips populate the message box
+document.querySelectorAll('.chip[data-fill]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const messageInput = document.getElementById('message');
+    messageInput.value = chip.getAttribute('data-fill') || '';
+    messageInput.focus();
+  });
+});
+
+registerBtn.onclick = async () => {
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const city  = document.getElementById('reg-city').value.trim();
+  const salary = document.getElementById('reg-salary').value.trim();
+  const score  = document.getElementById('reg-score').value.trim();
+  const slipInput = document.getElementById('reg-salaryfile');
+
+  if (!name || !email) {
+    alert('Name and email are required.');
+    return;
+  }
+
+  const payload = {
+    name,
+    email,
+    phone,
+    city,
+    salary,
+    score: score || undefined
+  };
+
+  addMessage('Registering / updating customer...', 'bot');
+
+  try {
+    const resp = await fetch('http://127.0.0.1:8000/register', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json();
+
+    const bubbles = document.getElementsByClassName('bubble');
+    if (bubbles.length) bubbles[bubbles.length - 1].remove();
+
+    if (data.status === 'ok') {
+      addMessage(data.message, 'bot');
+      // auto-fill chat email with registered email
+      document.getElementById('email').value = data.email;
+
+      // If a profile salary slip was selected, upload it now
+      if (slipInput.files.length) {
+        const fd = new FormData();
+        fd.append('file', slipInput.files[0]);
+        addMessage('Attaching salary slip to profile...', 'bot');
+        try {
+          const resp2 = await fetch(
+            'http://127.0.0.1:8000/upload-profile-salary?email='
+            + encodeURIComponent(data.email),
+            { method: 'POST', body: fd }
+          );
+          const data2 = await resp2.json();
+          const bubbles2 = document.getElementsByClassName('bubble');
+          if (bubbles2.length) bubbles2[bubbles2.length - 1].remove();
+          if (data2.status === 'ok') {
+            addMessage(data2.message, 'bot');
+          } else {
+            addMessage('Profile slip upload failed: ' + (data2.message || 'Unknown error'), 'bot');
+          }
+        } catch (e2) {
+          const bubbles2 = document.getElementsByClassName('bubble');
+          if (bubbles2.length) bubbles2[bubbles2.length - 1].remove();
+          addMessage('Profile slip upload failed: ' + e2.toString(), 'bot');
+        }
+      }
+    } else {
+      addMessage('Registration failed: ' + (data.message || 'Unknown error'), 'bot');
+    }
+  } catch (e) {
+    const bubbles = document.getElementsByClassName('bubble');
+    if (bubbles.length) bubbles[bubbles.length - 1].remove();
+    addMessage('Registration failed: ' + e.toString(), 'bot');
+  }
+};
+</script>
+</body>
+</html>

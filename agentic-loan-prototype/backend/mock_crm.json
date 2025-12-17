@@ -1,0 +1,74 @@
+{
+  "users": {
+    "rohit@example.com": {
+      "name": "Rohit Sharma",
+      "phone": "9898989898",
+      "city": "Pune",
+      "salary": 50000,
+      "pre_approved_limit": 120000
+    },
+    "anya@example.com": {
+      "name": "Anya Kapoor",
+      "phone": "9876543210",
+      "city": "Mumbai",
+      "salary": 80000,
+      "pre_approved_limit": 200000
+    },
+    "raj@example.com": {
+      "name": "Raj Mehra",
+      "phone": "9123456789",
+      "city": "Delhi",
+      "salary": 60000,
+      "pre_approved_limit": 100000
+    },
+    "neha@example.com": {
+      "name": "Neha Singh",
+      "phone": "9012345678",
+      "city": "Bengaluru",
+      "salary": 70000,
+      "pre_approved_limit": 150000
+    },
+    "sana@example.com": {
+      "name": "Sana Khan",
+      "phone": "9001122334",
+      "city": "Hyderabad",
+      "salary": 45000,
+      "pre_approved_limit": 90000
+    },
+    "vikram@example.com": {
+      "name": "Vikram Patel",
+      "phone": "9988776655",
+      "city": "Chennai",
+      "salary": 55000,
+      "pre_approved_limit": 110000
+    },
+    "priya@example.com": {
+      "name": "Priya Sharma",
+      "phone": "9870012345",
+      "city": "Kolkata",
+      "salary": 65000,
+      "pre_approved_limit": 130000
+    },
+    "amit@example.com": {
+      "name": "Amit Roy",
+      "phone": "9765432109",
+      "city": "Ahmedabad",
+      "salary": 48000,
+      "pre_approved_limit": 95000
+    },
+    "meera@example.com": {
+      "name": "Meera Nair",
+      "phone": "9654321008",
+      "city": "Pune",
+      "salary": 72000,
+      "pre_approved_limit": 160000
+    },
+    "deepak@example.com": {
+      "name": "Deepak Sharma",
+      "phone": "9345678901",
+      "city": "Jaipur",
+      "salary": 52000,
+      "pre_approved_limit": 105000
+    }
+  }
+}

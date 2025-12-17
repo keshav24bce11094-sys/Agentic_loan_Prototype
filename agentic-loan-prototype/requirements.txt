@@ -1,0 +1,42 @@
+# =========================
+# Core Backend Framework
+# =========================
+fastapi==0.115.6
+uvicorn==0.30.6
+python-multipart==0.0.9
+
+# =========================
+# Agentic AI / LLM Stack
+# =========================
+langchain==0.3.7
+langchain-community==0.3.7
+langchain-openai==0.2.8
+langgraph==0.2.39
+
+# =========================
+# OpenAI / LLM Support
+# =========================
+openai==1.54.3
+tiktoken==0.8.0
+
+# =========================
+# Data Handling & Utilities
+# =========================
+pydantic==2.9.2
+requests==2.32.3
+
+# =========================
+# PDF Generation (Sanction Letter)
+# =========================
+reportlab==4.2.5
+
+# =========================
+# File & Document Handling
+# =========================
+python-docx==1.1.2
+Pillow==10.4.0
+
+# =========================
+# Optional (Debug / Dev)
+# =========================
+watchfiles==0.24.0
